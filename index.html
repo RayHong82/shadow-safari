@@ -182,6 +182,7 @@
 <script>
 (function(){
   var POOL = [
+    // --- Original animals ---
     {emoji:'🐘', answers:['elephant']},
     {emoji:'🦒', answers:['giraffe']},
     {emoji:'🐢', answers:['turtle','tortoise']},
@@ -203,7 +204,77 @@
     {emoji:'🐓', answers:['rooster','chicken','cockerel','hen']},
     {emoji:'🦔', answers:['hedgehog']},
     {emoji:'🐡', answers:['pufferfish','blowfish','puffer','fish']},
-    {emoji:'🦇', answers:['bat']}
+    {emoji:'🦇', answers:['bat']},
+
+    // --- More animals ---
+    {emoji:'🦁', answers:['lion']},
+    {emoji:'🐅', answers:['tiger']},
+    {emoji:'🐆', answers:['leopard','cheetah','jaguar']},
+    {emoji:'🦍', answers:['gorilla','ape']},
+    {emoji:'🦧', answers:['orangutan','ape']},
+    {emoji:'🐺', answers:['wolf']},
+    {emoji:'🦊', answers:['fox']},
+    {emoji:'🐻', answers:['bear']},
+    {emoji:'🐻‍❄️', answers:['polar bear','bear'], label:'Polar Bear'},
+    {emoji:'🐼', answers:['panda','panda bear']},
+    {emoji:'🦏', answers:['rhino','rhinoceros']},
+    {emoji:'🦛', answers:['hippo','hippopotamus']},
+    {emoji:'🦬', answers:['bison','buffalo']},
+    {emoji:'🐃', answers:['water buffalo','buffalo','ox']},
+    {emoji:'🐫', answers:['camel','bactrian camel'], label:'Bactrian Camel'},
+    {emoji:'🦣', answers:['mammoth','woolly mammoth']},
+    {emoji:'🦥', answers:['sloth']},
+    {emoji:'🦦', answers:['otter']},
+    {emoji:'🦨', answers:['skunk']},
+    {emoji:'🦡', answers:['badger']},
+    {emoji:'🦫', answers:['beaver']},
+    {emoji:'🐊', answers:['crocodile','alligator','croc']},
+    {emoji:'🦎', answers:['lizard','gecko']},
+    {emoji:'🐸', answers:['frog','toad']},
+    {emoji:'🦕', answers:['dinosaur','brontosaurus','sauropod']},
+    {emoji:'🦖', answers:['t-rex','trex','tyrannosaurus','dinosaur'], label:'T-Rex'},
+    {emoji:'🐬', answers:['dolphin']},
+    {emoji:'🐳', answers:['whale','blue whale']},
+    {emoji:'🐋', answers:['whale','humpback whale'], label:'Humpback Whale'},
+    {emoji:'🦞', answers:['lobster']},
+    {emoji:'🦑', answers:['squid']},
+    {emoji:'🦭', answers:['seal','sea lion']},
+    {emoji:'🐠', answers:['fish','tropical fish'], label:'Tropical Fish'},
+    {emoji:'🦜', answers:['parrot']},
+    {emoji:'🦚', answers:['peacock']},
+    {emoji:'🦃', answers:['turkey']},
+    {emoji:'🦆', answers:['duck']},
+    {emoji:'🕊️', answers:['dove','pigeon']},
+    {emoji:'🦤', answers:['dodo']},
+    {emoji:'🐦‍🔥', answers:['phoenix','firebird'], label:'Phoenix'},
+    {emoji:'🦂', answers:['scorpion']},
+    {emoji:'🕷️', answers:['spider']},
+    {emoji:'🐛', answers:['caterpillar','bug']},
+    {emoji:'🦗', answers:['cricket','grasshopper']},
+    {emoji:'🐜', answers:['ant']},
+    {emoji:'🐞', answers:['ladybug','ladybird']},
+    {emoji:'🪲', answers:['beetle','bug']},
+    {emoji:'🦟', answers:['mosquito']},
+    {emoji:'🐇', answers:['rabbit','bunny','hare']},
+    {emoji:'🐿️', answers:['chipmunk','squirrel']},
+    {emoji:'🐁', answers:['mouse','rat']},
+    {emoji:'🐈', answers:['cat','kitty']},
+    {emoji:'🐈‍⬛', answers:['cat','black cat','kitty'], label:'Black Cat'},
+    {emoji:'🐕', answers:['dog','puppy']},
+    {emoji:'🐩', answers:['poodle','dog'], label:'Poodle'},
+    {emoji:'🐕‍🦺', answers:['dog','service dog'], label:'Service Dog'},
+    {emoji:'🐎', answers:['horse','stallion','mare']},
+    {emoji:'🐖', answers:['pig','boar']},
+    {emoji:'🐑', answers:['sheep','lamb']},
+    {emoji:'🐐', answers:['goat']},
+    {emoji:'🐄', answers:['cow','cattle']},
+    {emoji:'🐉', answers:['dragon']},
+    {emoji:'🦠', answers:['microbe','germ','bacteria','virus']},
+    {emoji:'🪿', answers:['goose']},
+    {emoji:'🪼', answers:['jellyfish']},
+    {emoji:'🐾', answers:['paw','paw print','footprint'], label:'Paw Print'},
+    {emoji:'🪱', answers:['worm','earthworm']},
+    {emoji:'🪰', answers:['fly','housefly']}
   ];
 
   var $ = function(id){ return document.getElementById(id); };
@@ -243,15 +314,22 @@
     }
   }
 
+  function displayName(r){
+    if(r.label) return r.label;
+    var a=r.answers[0]; return a.charAt(0).toUpperCase()+a.slice(1);
+  }
+
   function reveal(correct){
     var r=rounds[idx]; results[idx]=correct?'ok':'no'; if(correct) score++;
     $('score').textContent=score;
-    $('tag').textContent=r.answers[0].charAt(0).toUpperCase()+r.answers[0].slice(1);
+    var name=displayName(r);
+    $('tag').textContent=name;
     $('stage').classList.add('revealed');
     $('guess').disabled=true; $('guessUI').classList.add('hide');
     var fb=$('feedback');
-    if(correct){ fb.className='feedback ok'; fb.textContent='✓ Correct! It\u2019s a '+r.answers[0]+'.'; }
-    else { fb.className='feedback no'; fb.textContent='✗ It was a '+r.answers[0]+'.'; }
+    var article=('aeiou'.indexOf(name.charAt(0).toLowerCase())>=0)?'an ':'a ';
+    if(correct){ fb.className='feedback ok'; fb.textContent='✓ Correct! It\u2019s '+article+name+'.'; }
+    else { fb.className='feedback no'; fb.textContent='✗ It was '+article+name+'.'; }
     $('next').textContent=(idx===9)?'See results →':'Next round →';
     $('resultUI').classList.remove('hide');
     paintDots();
@@ -268,7 +346,7 @@
     else { grade='Keep practising 🌱'; gc='#f0937e'; }
     var recap='';
     for(var i=0;i<10;i++){ var r=rounds[i], ok=results[i]==='ok';
-      recap+='<div class="rrow"><span class="e">'+r.emoji+'</span><span class="nm">'+r.answers[0]+'</span><span class="res '+(ok?'ok':'no')+'">'+(ok?'✓':'✗')+'</span></div>'; }
+      recap+='<div class="rrow"><span class="e">'+r.emoji+'</span><span class="nm">'+displayName(r)+'</span><span class="res '+(ok?'ok':'no')+'">'+(ok?'✓':'✗')+'</span></div>'; }
     $('end').innerHTML='<div class="bigpct">'+pct+'%</div><div class="pctsub">'+score+' of 10 correct</div>'+
       '<div class="grade" style="background:'+gc+'22;color:'+gc+'">'+grade+'</div>'+
       '<div class="recap">'+recap+'</div>'+
